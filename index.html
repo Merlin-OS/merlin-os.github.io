@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Télécharger MacBackup</title>
+<link rel="icon" href="icone.png">
+<style>
+:root { color-scheme: light dark; --fond: #f4f6f7; --texte: #17262c; --doux: #55666d; --accent: #0f6b7d; --sur: #fff; --ligne: #d5dde0 }
+@media (prefers-color-scheme: dark) { :root { --fond: #11191c; --texte: #e8eff1; --doux: #a2b3b9; --accent: #7cc9d8; --sur: #0c1a1e; --ligne: #2c3a3f } }
+* { box-sizing: border-box }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 32px 20px; background: var(--fond); color: var(--texte); font: 18px/1.5 -apple-system, system-ui, sans-serif }
+main { width: 100%; max-width: 520px }
+header { display: flex; align-items: center; gap: 18px; margin-bottom: 24px }
+header img { width: 84px; height: 84px }
+h1 { margin: 0; font-size: 34px; line-height: 1.15 }
+header p { margin: 4px 0 0; color: var(--doux) }
+.bouton { display: block; padding: 16px; border-radius: 12px; background: var(--accent); color: var(--sur); font-size: 20px; font-weight: 600; text-align: center; text-decoration: none }
+.bouton:focus-visible { outline: 3px solid var(--texte); outline-offset: 3px }
+.etat { margin: 12px 0 28px; color: var(--doux); font-size: 15px; text-align: center }
+ol { margin: 0; padding: 0; list-style: none; counter-reset: n; border-top: 1px solid var(--ligne) }
+li { counter-increment: n; position: relative; padding: 14px 0 14px 40px; border-bottom: 1px solid var(--ligne) }
+li::before { content: counter(n); position: absolute; left: 6px; font-weight: 700; color: var(--accent) }
+footer { margin-top: 24px; font-size: 15px; color: var(--doux) }
+footer a { color: var(--accent) }
+</style>
+</head>
+<body>
+<main>
+<header><img src="icone.png" alt=""><div><h1>MacBackup</h1><p>Sauvegarde et place occupée, pour Mac</p></div></header>
+<a class="bouton" id="lien" href="https://github.com/Merlin-OS/MacBackup/releases/download/v1.2.1/MacBackup-1.2.1.dmg">Télécharger MacBackup</a>
+<p class="etat">Version <span id="version">1.2.1</span>, macOS 14 ou plus récent. Le téléchargement démarre tout seul.</p>
+<ol>
+<li>Ouvrez le fichier téléchargé, puis glissez MacBackup dans <strong>Applications</strong>.</li>
+<li>Ouvrez MacBackup. La première fois, macOS le bloque, car Apple ne l'a pas vérifié.</li>
+<li>Pour l'autoriser : <strong>Réglages Système</strong>, puis <strong>Confidentialité et sécurité</strong>, tout en bas : <strong>Ouvrir quand même</strong>.</li>
+</ol>
+<footer><a href="https://github.com/Merlin-OS/MacBackup">Code source et nouveautés</a></footer>
+</main>
+<script>
+// La version est écrite ici par scripts/release.sh de MacBackup. Aucun suivi, aucune requête ailleurs que le téléchargement.
+addEventListener("load", () => setTimeout(() => { location.href = document.getElementById("lien").href }, 600))
+</script>
+</body>
+</html>
